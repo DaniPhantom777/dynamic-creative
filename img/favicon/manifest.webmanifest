@@ -1,0 +1,19 @@
+{
+  "name": "Dynamic Creative",
+  "short_name": "Dynamic",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "theme_color": "#090712",
+  "background_color": "#090712",
+  "display": "standalone"
+}

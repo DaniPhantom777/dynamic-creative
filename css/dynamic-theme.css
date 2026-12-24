@@ -1,0 +1,1653 @@
+/* ==========================================================================
+   DYNAMIC CREATIVE — CAPA DE ESTILO SOBRE PLANTILLA RAYO (dynamic-theme.css)
+   Se carga DESPUÉS de css/main.css (Sección 3.2 de MAPA_RAYO_PARA_DYNAMIC.md).
+   Sobrescribe las variables CSS de Rayo (colores y tipografías) e integra
+   la identidad holográfica dual (Modo Negro Profundo + Modo Blanco Perlado),
+   el Hero original, Tracklist, Bento Perlado, el foco interactivo al cursor
+   y los acabados holográficos para los componentes nativos de Rayo.
+   ========================================================================== */
+
+:root {
+  /* Paleta Principal (Dynamic Creative) */
+  --bg-dark: #090712;
+  --bg-dark-surface: #131024;
+  --bg-dark-elevated: #1a1530;
+  --bg-light: #f8f7fc;
+  --bg-light-surface: #ffffff;
+
+  --brand-indigo: #443a8c;
+  --accent-teal: #38e8d8;
+  --accent-lilac: #c882ff;
+  --accent-pink: #ff9ec7;
+  --accent-mint: #9ef8d2;
+
+  --text-on-dark: #f5f3ff;
+  --text-muted-on-dark: #a59fbf;
+  --text-on-light: #0b0914;
+  --text-muted-on-light: #4a4560;
+
+  --border-dark: rgba(245, 243, 255, 0.16);
+  --border-light: rgba(68, 58, 140, 0.16);
+
+  /* Degradados Holográficos */
+  --holo-gradient: linear-gradient(
+    125deg,
+    #38e8d8 0%,
+    #9ef8d2 20%,
+    #a8c0ff 42%,
+    #c882ff 64%,
+    #ff9ec7 84%,
+    #fef3b2 100%
+  );
+  --holo-pearl-gradient: linear-gradient(
+    130deg,
+    rgba(56, 232, 216, 0.22) 0%,
+    rgba(200, 130, 255, 0.24) 45%,
+    rgba(255, 158, 199, 0.22) 75%,
+    rgba(254, 243, 178, 0.25) 100%
+  );
+  --logo-script-gradient: linear-gradient(
+    90deg,
+    #2dd4bf 0%,
+    #3b82f6 50%,
+    #8b5cf6 100%
+  );
+
+  /* Tipografías Dynamic Creative (conserva --_font-default y --_font-accent de Rayo para el Hero y componentes) */
+  --font-display: 'Archivo Black', Impact, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-script: 'Dancing Script', cursive;
+
+  /* Espaciado y Geometría */
+  --container-max: 1320px;
+  --header-height: 84px;
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Sobrescritura de colores de acento de Rayo */
+  --accent: #38e8d8;
+  --additional: #c882ff;
+}
+
+/* Sobrescritura de variables de tema de Rayo: Modo Oscuro (por defecto en Dynamic Creative) */
+:root[color-scheme=dark],
+:root:not([color-scheme=light]) {
+  --base: #090712;
+  --base-rgb: 9, 7, 18;
+  --base-tint: #131024;
+  --base-shade: #05040a;
+  --base-opp: #f8f7fc;
+  --base-opp-tint: #ffffff;
+  --t-bright: #f5f3ff;
+  --t-medium: #d2cde8;
+  --t-muted: #a59fbf;
+  --t-opp-bright: #0b0914;
+  --t-opp-medium: #2e2942;
+  --t-opp-muted: #5a5475;
+  --st-bright: rgba(245, 243, 255, 0.18);
+  --st-medium: rgba(245, 243, 255, 0.12);
+  --st-muted: rgba(245, 243, 255, 0.07);
+}
+
+/* Sobrescritura de variables de tema de Rayo: Modo Claro Perlado */
+:root[color-scheme=light] {
+  --base: #f8f7fc;
+  --base-rgb: 248, 247, 252;
+  --base-tint: #ffffff;
+  --base-shade: #edeaf7;
+  --base-opp: #090712;
+  --base-opp-tint: #131024;
+  --t-bright: #0b0914;
+  --t-medium: #2e2942;
+  --t-muted: #4a4560;
+  --t-opp-bright: #f5f3ff;
+  --t-opp-medium: #d2cde8;
+  --t-opp-muted: #a59fbf;
+  --st-bright: rgba(68, 58, 140, 0.22);
+  --st-medium: rgba(68, 58, 140, 0.14);
+  --st-muted: rgba(68, 58, 140, 0.08);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--base);
+  color: var(--t-bright);
+}
+
+.container-dc {
+  width: min(100% - 3rem, var(--container-max));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   UTILIDADES HOLOGRÁFICAS Y DE REVISIÓN ([BORRADOR] / TODO)
+   ========================================================================== */
+.holo-text {
+  background-image: url('../img/holo-foil.jpg'), var(--holo-gradient);
+  background-size: 135% auto;
+  background-position: var(--bg-pos-x, 50%) var(--bg-pos-y, 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.holo-interactive {
+  position: relative;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+.holo-interactive::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mouse-x) var(--mouse-y),
+    rgba(56, 232, 216, 0.18),
+    rgba(200, 130, 255, 0.14) 38%,
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+  z-index: 1;
+}
+
+.holo-interactive:hover::before,
+.holo-interactive:focus-visible::before {
+  opacity: 1;
+}
+
+.draft-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  margin-left: 0.45rem;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(200, 130, 255, 0.18);
+  border: 1px dashed var(--accent-lilac);
+  color: var(--accent-mint);
+  vertical-align: middle;
+}
+
+:root[color-scheme=light] .draft-badge {
+  background: rgba(68, 58, 140, 0.12);
+  border-color: var(--brand-indigo);
+  color: var(--brand-indigo);
+}
+
+.todo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  background: rgba(56, 232, 216, 0.15);
+  border: 1px dashed var(--accent-teal);
+  color: var(--accent-teal);
+}
+
+:root[color-scheme=light] .todo-pill {
+  background: rgba(68, 58, 140, 0.1);
+  border-color: var(--brand-indigo);
+  color: var(--brand-indigo);
+}
+
+/* ==========================================================================
+   LOGO DE MARCA DYNAMIC CREATIVE (HEADER, MENÚ OVERLAY, PRELOADER Y FOOTER)
+   Cambia de variante PNG según color-scheme (oscuro / claro) sin filtros CSS
+   ========================================================================== */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-decoration: none;
+  height: 48px;
+  min-height: 48px;
+}
+
+.brand-logo__img {
+  height: 48px;
+  width: 170px;
+  object-fit: cover;
+  object-position: center 50.5%;
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand-logo__img--light {
+  object-position: center 54%;
+}
+
+/* Tamaño del isotipo D en el precargador (#loader) */
+.dc-loader-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.6rem;
+  height: 64px;
+}
+
+.dc-loader-logo .brand-logo__img {
+  height: 64px;
+  width: 92px;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+/* Tamaño del logo en el menú overlay y en el pie de página */
+.dc-menu-logo,
+.dc-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+}
+
+.dc-menu-logo .brand-logo__img,
+.dc-footer-logo .brand-logo__img {
+  height: 56px;
+  width: 198px;
+  object-fit: cover;
+  object-position: center 50.5%;
+}
+
+.dc-menu-logo .brand-logo__img--light,
+.dc-footer-logo .brand-logo__img--light {
+  object-position: center 54%;
+}
+
+/* Alternancia de logo por tema (color-scheme de Rayo) */
+:root[color-scheme=dark] .brand-logo__img--dark,
+:root:not([color-scheme=light]) .brand-logo__img--dark {
+  display: block;
+}
+
+:root[color-scheme=dark] .brand-logo__img--light,
+:root:not([color-scheme=light]) .brand-logo__img--light {
+  display: none;
+}
+
+:root[color-scheme=light] .brand-logo__img--dark {
+  display: none;
+}
+
+:root[color-scheme=light] .brand-logo__img--light {
+  display: block;
+}
+
+/* ==========================================================================
+   HERO ORIGINAL DE DYNAMIC CREATIVE (CONSERVADO Y MONTADO EN ESQUELETO RAYO)
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 13.5rem 0 6.5rem;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(68, 58, 140, 0.36) 0%, transparent 45%),
+    radial-gradient(circle at 14% 78%, rgba(56, 232, 216, 0.12) 0%, transparent 40%),
+    linear-gradient(180deg, rgba(9, 7, 18, 0.84) 0%, rgba(9, 7, 18, 0.96) 100%),
+    url('../img/cromo-negro.jpg');
+  background-size: cover;
+  background-position: center;
+  color: var(--text-on-dark);
+}
+
+:root[color-scheme=light] .hero {
+  background-color: var(--bg-light);
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(200, 130, 255, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 12% 80%, rgba(56, 232, 216, 0.18) 0%, transparent 42%),
+    linear-gradient(180deg, rgba(248, 247, 252, 0.91) 0%, rgba(248, 247, 252, 0.96) 100%),
+    url('../img/holo-liquido.jpg');
+  color: var(--text-on-light);
+}
+
+.hero__bg-outline {
+  position: absolute;
+  inset: 5% -4% 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  opacity: 0.7;
+}
+
+.hero__bg-outline span {
+  font-family: var(--font-display);
+  font-size: clamp(4.8rem, 18vw, 15.5rem);
+  line-height: 0.82;
+  letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(185, 172, 235, 0.13);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+:root[color-scheme=light] .hero__bg-outline span {
+  -webkit-text-stroke: 1.5px rgba(68, 58, 140, 0.11);
+}
+
+.geo-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.geo-pixel {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(200, 130, 255, 0.45);
+}
+
+.geo-pixel--1 { top: 22%; right: 12%; }
+.geo-pixel--2 {
+  bottom: 18%;
+  left: 7%;
+  width: 7px;
+  height: 7px;
+  background: rgba(56, 232, 216, 0.5);
+}
+
+.geo-line {
+  position: absolute;
+  height: 1px;
+  background: rgba(245, 243, 255, 0.22);
+}
+
+.geo-line--1 { width: 90px; top: 28%; left: 3%; }
+.geo-line--2 { width: 120px; bottom: 24%; right: 4%; }
+
+.hero__container {
+  position: relative;
+  z-index: 2;
+}
+
+.editorial-frame {
+  border: 1px solid var(--st-bright);
+  border-radius: 4px 20px 14px 4px;
+  margin-bottom: 2.2rem;
+  background: rgba(19, 16, 36, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+:root[color-scheme=light] .editorial-frame {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.editorial-frame__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.85rem 1.4rem;
+  border-bottom: 1px solid var(--st-bright);
+}
+
+.editorial-frame__badge {
+  background-image: url('../img/holo-foil.jpg'), var(--holo-gradient);
+  background-size: cover;
+  color: var(--bg-dark);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.85rem;
+  border-radius: 3px;
+}
+
+.editorial-frame__code {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  color: var(--t-bright);
+}
+
+.editorial-frame__meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--t-muted);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 7.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 2.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12em;
+}
+
+.hero__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.22em;
+}
+
+.hero__knockout {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.08em 0.28em;
+  background-image: url('../img/holo-foil.jpg'), var(--holo-gradient);
+  background-size: cover;
+  background-position: center;
+  color: var(--bg-dark);
+  -webkit-text-fill-color: var(--bg-dark);
+  border-radius: 4px 22px 22px 4px;
+  font-size: 0.62em;
+  line-height: 1;
+  transform: translateY(-0.06em);
+  box-shadow: 0 10px 30px rgba(56, 232, 216, 0.2);
+}
+
+.hero__outline-word {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--accent-lilac);
+  transition: -webkit-text-stroke-color 0.3s ease, filter 0.3s ease;
+}
+
+:root[color-scheme=light] .hero__outline-word {
+  -webkit-text-stroke: 2px var(--brand-indigo);
+}
+
+.hero__title:hover .hero__outline-word {
+  -webkit-text-stroke-color: var(--accent-teal);
+  filter: drop-shadow(0 0 18px rgba(56, 232, 216, 0.35));
+}
+
+.editorial-rule {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 0.85rem;
+  margin-bottom: 2.4rem;
+  border-top: 1px solid var(--st-bright);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--t-muted);
+}
+
+.hero__bottom {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2.5rem;
+  align-items: end;
+}
+
+.hero__lead {
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  color: var(--t-bright);
+  margin-bottom: 0.75rem;
+  line-height: 1.38;
+}
+
+.hero__sublead {
+  font-size: 1.4rem;
+  color: var(--t-muted);
+  max-width: 60ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   ESTILIZADO HOLOGRÁFICO DE COMPONENTES DE RAYO EN INICIO (index-main.html)
+   ========================================================================== */
+
+/* 1. Divisor con Paralaje (data-speed) */
+.dc-parallax-divider {
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(56, 232, 216, 0.32) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(200, 130, 255, 0.32) 0%, transparent 45%),
+    linear-gradient(135deg, rgba(9, 7, 18, 0.55) 0%, rgba(68, 58, 140, 0.45) 100%),
+    url('../img/holo-foil.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--st-bright);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dc-parallax-divider__badge {
+  position: relative;
+  z-index: 2;
+  padding: 1.6rem 2.8rem;
+  border-radius: 999px;
+  background: rgba(9, 7, 18, 0.76);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 232, 216, 0.38);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.9rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-on-dark);
+  text-align: center;
+}
+
+/* 2. Tarjetas de Estadísticas (mxd-stats-cards) */
+.mxd-stats-cards__inner.dc-stat-card {
+  border: 1px solid var(--st-bright);
+  background:
+    linear-gradient(155deg, rgba(19, 16, 36, 0.92) 0%, rgba(9, 7, 18, 0.96) 100%),
+    url('../img/cromo-negro.jpg');
+  background-size: cover;
+}
+
+:root[color-scheme=light] .mxd-stats-cards__inner.dc-stat-card {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 236, 255, 0.9) 100%),
+    url('../img/holo-liquido.jpg');
+  background-size: cover;
+}
+
+.dc-stat-visual {
+  position: absolute;
+  right: 2.4rem;
+  bottom: 2.4rem;
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  background-image: url('../img/holo-foil.jpg'), var(--holo-gradient);
+  background-size: cover;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+/* 3. Pinned Projects (Categorías fijadas mientras el otro lado se desplaza) */
+.dc-pinned-card {
+  position: relative;
+  min-height: 360px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--st-bright);
+  padding: 3.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background-color: var(--bg-dark-surface);
+  background-size: cover;
+  background-position: center;
+}
+
+.dc-pinned-card--foil {
+  background-image:
+    linear-gradient(135deg, rgba(9, 7, 18, 0.78) 0%, rgba(19, 16, 36, 0.92) 100%),
+    url('../img/holo-foil.jpg');
+}
+
+.dc-pinned-card--pearl {
+  background-image:
+    linear-gradient(135deg, rgba(19, 16, 36, 0.78) 0%, rgba(68, 58, 140, 0.72) 100%),
+    url('../img/holo-liquido.jpg');
+}
+
+.dc-pinned-card--chrome {
+  background-image:
+    linear-gradient(135deg, rgba(9, 7, 18, 0.84) 0%, rgba(26, 21, 48, 0.92) 100%),
+    url('../img/cromo-negro.jpg');
+}
+
+.dc-pinned-card__num {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 5vw, 5.4rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent-teal);
+}
+
+.dc-pinned-card__brands {
+  font-size: 1.45rem;
+  color: #f5f3ff;
+  margin-top: 1.2rem;
+  line-height: 1.5;
+}
+
+/* 4. Tarjetas Apiladas (Services Stacking Cards - .stack-item) */
+.dc-stack-dark {
+  background:
+    linear-gradient(145deg, rgba(9, 7, 18, 0.9) 0%, rgba(19, 16, 36, 0.95) 100%),
+    url('../img/cromo-negro.jpg') !important;
+  background-size: cover !important;
+  border: 1px solid rgba(56, 232, 216, 0.3);
+  color: #f5f3ff;
+}
+
+.dc-stack-foil {
+  background:
+    linear-gradient(135deg, rgba(19, 16, 36, 0.86) 0%, rgba(68, 58, 140, 0.82) 100%),
+    url('../img/holo-foil.jpg') !important;
+  background-size: cover !important;
+  border: 1px solid rgba(200, 130, 255, 0.4);
+  color: #f5f3ff;
+}
+
+.dc-stack-chrome {
+  background:
+    linear-gradient(145deg, rgba(9, 7, 18, 0.88) 0%, rgba(26, 21, 48, 0.94) 100%),
+    url('../img/cromo-negro.jpg') !important;
+  background-size: cover !important;
+  border: 1px solid rgba(168, 192, 255, 0.35);
+  color: #f5f3ff;
+}
+
+/* Garantiza contraste claro permanente en tarjetas apiladas de fondo oscuro (modo claro y oscuro) */
+.dc-stack-dark h2,
+.dc-stack-dark h3,
+.dc-stack-dark p,
+.dc-stack-foil h2,
+.dc-stack-foil h3,
+.dc-stack-foil p,
+.dc-stack-chrome h2,
+.dc-stack-chrome h3,
+.dc-stack-chrome p {
+  color: #f5f3ff;
+}
+
+.dc-stack-dark .tag-outline-opposite,
+.dc-stack-dark .tag-outline-permanent,
+.dc-stack-foil .tag-outline-opposite,
+.dc-stack-foil .tag-outline-permanent,
+.dc-stack-chrome .tag-outline-opposite,
+.dc-stack-chrome .tag-outline-permanent {
+  color: #f5f3ff;
+  border-color: rgba(245, 243, 255, 0.42);
+}
+
+.dc-stack-pearl {
+  background:
+    linear-gradient(135deg, rgba(248, 247, 252, 0.94) 0%, rgba(238, 234, 255, 0.92) 100%),
+    url('../img/holo-liquido.jpg') !important;
+  background-size: cover !important;
+  border: 1px solid rgba(68, 58, 140, 0.3);
+  color: #0b0914;
+}
+
+/* 5. Tracklist Monumental + Bento Perlado de los 13 Servicios */
+.services-dark {
+  padding: 7rem 0;
+  background-color: var(--bg-dark);
+  border-top: 1px solid var(--border-dark);
+  color: var(--text-on-dark);
+}
+
+.section-header-dc {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5rem;
+  align-items: end;
+  margin-bottom: 4rem;
+}
+
+.section-title-dc {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.8vw, 5.2rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+}
+
+.section-title__solid { color: var(--text-on-dark); }
+.section-header__desc {
+  color: var(--text-muted-on-dark);
+  font-size: 1.5rem;
+  max-width: 48ch;
+}
+
+.tracklist-grid {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-dark);
+}
+
+.track-card {
+  padding: 2.4rem 1.8rem 1.8rem;
+  border-bottom: 1px solid var(--border-dark);
+  background: rgba(19, 16, 36, 0.42);
+  transition: background 0.3s ease, transform 0.25s var(--ease-out);
+}
+
+.track-card:hover {
+  background: rgba(26, 21, 48, 0.88);
+  transform: translateX(8px);
+}
+
+.track-card__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.2rem;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.track-card__title,
+.track-card__title-prefix {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 4.2rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  background-image: url('../img/holo-foil.jpg'), var(--holo-gradient);
+  background-size: 140% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.track-card__badge,
+.track-card__pill {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+  text-transform: uppercase;
+  padding: 0.28em 0.65em;
+  background-image: url('../img/holo-foil.jpg'), var(--holo-gradient);
+  background-size: cover;
+  color: var(--bg-dark);
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+.track-card__pill { border-radius: 999px; }
+
+.track-card__outline-tag {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 3.2rem);
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent-teal);
+  padding-left: 0.25rem;
+}
+
+.track-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted-on-dark);
+  position: relative;
+  z-index: 2;
+}
+
+.track-card__index { color: var(--accent-teal); }
+
+/* Bloque Blanco Perlado (9 servicios de Creación de Contenido) */
+.services-light {
+  position: relative;
+  padding: 7.5rem 0;
+  background-color: var(--bg-light);
+  color: var(--text-on-light);
+  background-image:
+    radial-gradient(circle at 90% 12%, rgba(200, 130, 255, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 8% 85%, rgba(56, 232, 216, 0.16) 0%, transparent 45%),
+    linear-gradient(180deg, rgba(248, 247, 252, 0.94) 0%, rgba(248, 247, 252, 0.96) 100%),
+    url('../img/holo-liquido.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.light-editorial-bar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 0.85rem;
+  margin-bottom: 2.5rem;
+  border-top: 1px solid rgba(11, 9, 20, 0.18);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-indigo);
+}
+
+.section-title--on-light .section-title__black { color: var(--text-on-light); }
+.section-title--on-light .section-title__pearl {
+  background-image: url('../img/holo-liquido.jpg'), var(--holo-gradient);
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--brand-indigo);
+  filter: drop-shadow(0 6px 18px rgba(68, 58, 140, 0.16));
+}
+
+.section-header__desc--on-light { color: var(--text-muted-on-light); }
+
+.pearl-bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.6rem;
+}
+
+.pearl-card {
+  grid-column: span 4;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 2.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+.pearl-card--featured {
+  grid-column: span 8;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 240, 255, 0.88) 100%),
+    url('../img/holo-liquido.jpg');
+  background-size: cover;
+  border-color: rgba(68, 58, 140, 0.32);
+}
+
+.pearl-card--accent {
+  background: var(--text-on-light);
+  color: var(--text-on-dark);
+  border-color: var(--brand-indigo);
+}
+
+.pearl-card--wide {
+  grid-column: span 8;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.95) 0%, rgba(235, 252, 250, 0.88) 100%);
+}
+
+.pearl-card__split {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.pearl-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-indigo);
+  box-shadow: 0 18px 40px -16px rgba(68, 58, 140, 0.22);
+}
+
+.pearl-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(68, 58, 140, 0.12);
+  padding-bottom: 0.75rem;
+  position: relative;
+  z-index: 2;
+}
+
+.pearl-card--accent .pearl-card__top { border-bottom-color: rgba(255, 255, 255, 0.16); }
+
+.pearl-card__num {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--brand-indigo);
+}
+
+.pearl-card--accent .pearl-card__num { color: var(--accent-teal); }
+
+.pearl-card__tag {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted-on-light);
+}
+
+.pearl-card--accent .pearl-card__tag { color: var(--accent-lilac); }
+
+.pearl-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.2vw, 2.3rem);
+  line-height: 1.15;
+  color: var(--text-on-light);
+  position: relative;
+  z-index: 2;
+}
+
+.pearl-card--accent .pearl-card__title { color: var(--text-on-dark); }
+
+.pearl-card__text {
+  font-size: 1.35rem;
+  color: var(--text-muted-on-light);
+  position: relative;
+  z-index: 2;
+}
+
+.pearl-card--accent .pearl-card__text { color: var(--text-muted-on-dark); }
+
+/* 6. Cuadrícula de los 20 Clientes en Partners Cards de Rayo */
+.mxd-partners-cards .client-card__logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92px;
+  width: 100%;
+}
+
+.mxd-partners-cards .client-card__logo-wrap img {
+  max-height: 64px;
+  width: auto;
+  object-fit: contain;
+}
+
+.mxd-partners-cards .client-card__fallback {
+  display: none;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  text-align: center;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--t-bright);
+}
+
+.mxd-partners-cards .client-card__logo-wrap.is-fallback img { display: none; }
+.mxd-partners-cards .client-card__logo-wrap.is-fallback .client-card__fallback { display: block; }
+
+.mxd-partners-cards__inner:hover .client-card__fallback {
+  background-image: url('../img/holo-foil.jpg'), var(--holo-gradient);
+  background-size: cover;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dc-partner-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--st-muted);
+  font-size: 1.15rem;
+}
+
+.dc-partner-meta__cat {
+  color: var(--accent-teal);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 1rem;
+}
+
+:root[color-scheme=light] .dc-partner-meta__cat {
+  color: var(--brand-indigo);
+}
+
+/* 7. Promo / CTA y Footer de Rayo con textura holográfica */
+.mxd-promo__inner.dc-promo-box {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(56, 232, 216, 0.25) 0%, transparent 45%),
+    linear-gradient(135deg, rgba(19, 16, 36, 0.92) 0%, rgba(9, 7, 18, 0.96) 100%),
+    url('../img/cromo-negro.jpg') !important;
+  background-size: cover !important;
+  border: 1px solid var(--st-bright);
+  color: #f5f3ff;
+}
+
+.mxd-promo__inner.dc-promo-box .mxd-promo__title,
+.mxd-promo__inner.dc-promo-box .mxd-promo__caption,
+.mxd-promo__inner.dc-promo-box .mxd-promo__title span:not(.holo-text) {
+  color: #f5f3ff;
+}
+
+.mxd-promo__inner.dc-promo-box .holo-text,
+.mxd-promo__inner.dc-promo-box .holo-text .word,
+.mxd-promo__inner.dc-promo-box .holo-text .char {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+}
+
+.dc-footer-brandword {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 9.5vw, 11.5rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  width: 100%;
+  padding: 1.5rem 0 0.5rem;
+  background-image: url('../img/holo-foil.jpg'), var(--holo-gradient);
+  background-size: cover;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (max-width: 1024px) {
+  .hero__bottom,
+  .section-header-dc {
+    grid-template-columns: 1fr;
+  }
+  .hero__actions {
+    justify-content: flex-start;
+  }
+  .pearl-card,
+  .pearl-card--featured,
+  .pearl-card--wide {
+    grid-column: span 6;
+  }
+  .pearl-card__split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .pearl-card,
+  .pearl-card--featured,
+  .pearl-card--wide {
+    grid-column: span 12;
+  }
+}
+
+
+/* ==========================================================================
+   ESTILOS HOLOGRÁFICOS PARA PÁGINAS INTERNAS DE RAYO
+   (works-masonry.html, works-simple.html, services.html, about-us.html, contact.html)
+   Reemplaza los fondos de demo de Rayo por texturas reales de Dynamic Creative
+   ========================================================================== */
+.headline-img-01,
+.headline-img-02,
+.headline-img-03,
+.headline-img-04,
+.headline-img-05,
+.headline-img-06,
+.headline-img-07 {
+  background-image: url('../img/holo-foil.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  border-radius: 12px;
+}
+
+.image-values-1,
+.preview-image-1,
+.preview-image-3,
+.preview-image-5 {
+  background-image:
+    linear-gradient(135deg, rgba(9, 7, 18, 0.72) 0%, rgba(68, 58, 140, 0.65) 100%),
+    url('../img/holo-foil.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+.image-values-2,
+.preview-image-2,
+.preview-image-4,
+.preview-image-6 {
+  background-image:
+    linear-gradient(135deg, rgba(19, 16, 36, 0.75) 0%, rgba(56, 232, 216, 0.28) 100%),
+    url('../img/holo-liquido.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+.divider-image-2,
+.divider-image-3,
+.divider-image-4,
+.divider-image-8,
+.divider-image-9 {
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(56, 232, 216, 0.3) 0%, transparent 45%),
+    linear-gradient(135deg, rgba(9, 7, 18, 0.65) 0%, rgba(68, 58, 140, 0.55) 100%),
+    url('../img/cromo-negro.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* Filtros interactivos de categoría para las 20 marcas en Portafolio */
+.dc-portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 3rem;
+}
+
+.dc-filter-btn {
+  padding: 0.85rem 1.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--st-bright);
+  background: var(--base-tint);
+  color: var(--t-muted);
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-out);
+}
+
+.dc-filter-btn:hover {
+  color: var(--t-bright);
+  border-color: var(--accent-teal);
+}
+
+.dc-filter-btn.is-active {
+  background-image: url('../img/holo-foil.jpg'), var(--holo-gradient);
+  background-size: cover;
+  color: #090712;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.mxd-partners-cards__item.is-hidden {
+  display: none !important;
+}
+
+/* Tarjetas de equipo con marcador TODO (about-us.html) */
+.dc-team-placeholder {
+  min-height: 380px;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--st-bright);
+  background:
+    linear-gradient(145deg, rgba(19, 16, 36, 0.88) 0%, rgba(9, 7, 18, 0.95) 100%),
+    url('../img/cromo-negro.jpg');
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+  text-align: center;
+  gap: 1.2rem;
+}
+
+:root[color-scheme=light] .dc-team-placeholder {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 236, 255, 0.9) 100%),
+    url('../img/holo-liquido.jpg');
+  background-size: cover;
+}
+
+/* ==========================================================================
+   MODO VISTA PREVIA LOCAL DEL PORTAFOLIO (works-masonry.html & project-details.html)
+   ========================================================================== */
+
+.dc-local-preview-badge {
+  justify-content: flex-start;
+  margin-bottom: 1.6rem;
+}
+
+.dc-masonry-lead {
+  margin-top: 1.8rem;
+  max-width: 52rem;
+}
+
+.dc-filters-placeholder {
+  margin-top: 2.4rem;
+  margin-bottom: 0;
+}
+
+.dc-filter-btn.is-disabled {
+  opacity: 0.6;
+  cursor: default;
+  border-style: dashed;
+}
+
+.dc-masonry-preview {
+  position: relative;
+  background: #0d0a1a;
+  border: 1px solid var(--st-bright);
+  overflow: hidden;
+}
+
+.dc-masonry-media-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dc-cover-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.8rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(56, 232, 216, 0.1), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(200, 130, 255, 0.12), transparent 55%),
+    #0d0a1a;
+  color: #f5f3ff;
+}
+
+.dc-masonry-preview.is-cover-missing .dc-cover-fallback {
+  display: flex;
+}
+
+.dc-masonry-preview.is-cover-missing .dc-masonry-media-el {
+  display: none;
+}
+
+.dc-cover-fallback__logo {
+  max-width: 62%;
+  max-height: 46%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.dc-cover-fallback__name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 2.8vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #f5f3ff;
+}
+
+.dc-cover-fallback__name.is-logo-backup {
+  display: none;
+}
+
+.dc-project-card-inner {
+  position: relative;
+  border: 1px solid var(--st-bright);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(56, 232, 216, 0.12), transparent 50%),
+    radial-gradient(circle at 85% 85%, rgba(200, 130, 255, 0.12), transparent 50%),
+    var(--base-tint);
+  justify-content: space-between;
+  align-items: stretch;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dc-card-media-wrap {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 5.2rem);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 7, 18, 0.35);
+}
+
+:root[color-scheme=light] .dc-card-media-wrap {
+  background: rgba(240, 236, 255, 0.55);
+}
+
+.dc-detail-media-el {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dc-project-card-inner:hover .dc-detail-media-el {
+  transform: scale(1.03);
+}
+
+.dc-card-action-badge {
+  position: absolute;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(9, 7, 18, 0.82);
+  color: #f5f3ff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, background 0.25s ease;
+  z-index: 3;
+}
+
+.dc-card-action-badge--video {
+  background: var(--dc-holo, var(--holo-gradient));
+  color: #12091f;
+  border-color: transparent;
+}
+
+.dc-project-card-inner:hover .dc-card-action-badge {
+  transform: translateY(-2px);
+}
+
+.dc-masonry-video-indicator {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(9, 7, 18, 0.78);
+  color: #f5f3ff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  z-index: 3;
+}
+
+.dc-media-tabs-wrap {
+  padding: 0 1.5rem;
+  margin-bottom: 2.8rem;
+}
+
+@media only screen and (min-width: 1200px) {
+  .dc-media-tabs-wrap {
+    padding: 0 3rem;
+  }
+}
+
+.dc-media-tabs {
+  margin-bottom: 0;
+}
+
+.dc-media-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.45rem;
+  padding: 1rem 2rem;
+}
+
+.dc-more-pieces-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 3.6rem;
+  margin-bottom: 2rem;
+}
+
+.dc-img-error-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--t-muted);
+  background: rgba(19, 16, 36, 0.65);
+}
+
+.dc-img-error-fallback i {
+  font-size: 3.6rem;
+  color: var(--accent-teal);
+}
+
+.dc-img-error-fallback__title {
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--t-bright);
+}
+
+.dc-img-error-fallback__file {
+  font-size: 1.2rem;
+  word-break: break-all;
+  max-width: 90%;
+}
+
+/* Modal emergente de video en Magnific Popup */
+.dc-video-modal {
+  position: relative;
+  max-width: 1020px;
+  width: 92vw;
+  margin: 2rem auto;
+  background: #090712;
+  border-radius: 2rem;
+  border: 1px solid rgba(198, 166, 255, 0.35);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.dc-video-modal__frame {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  border-radius: 1.2rem;
+  overflow: hidden;
+}
+
+.dc-video-modal__player {
+  width: 100%;
+  max-height: 78vh;
+  display: block;
+  outline: none;
+}
+
+.dc-video-modal__caption {
+  margin-top: 1.2rem;
+  font-size: 1.4rem;
+  color: #f5f3ff;
+  text-align: center;
+}
+
+.dc-brand-pill__count {
+  opacity: 0.75;
+  margin-left: 0.3rem;
+}
+
+.dc-piece-caption {
+  width: 100%;
+  height: 5.2rem;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  border-top: 1px solid var(--st-muted);
+  background: var(--base-tint);
+  font-size: 1.3rem;
+}
+
+.dc-piece-caption__num {
+  font-weight: 700;
+  color: var(--t-bright);
+  white-space: nowrap;
+}
+
+.dc-piece-caption__name {
+  color: var(--t-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.dc-piece-caption__badge {
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: var(--dc-holo, var(--holo-gradient));
+  color: #12091f;
+}
+
+.dc-brand-switcher-wrap {
+  margin-top: 3.6rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid var(--st-muted);
+}
+
+.dc-brand-switcher__label {
+  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.dc-brand-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.dc-brand-pill.is-active {
+  background: var(--dc-holo, var(--holo-gradient)) !important;
+  color: #12091f !important;
+  border-color: transparent !important;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   BRILLO HOLOGRÁFICO AL PASAR EL MOUSE EN TODAS LAS TARJETAS DEL SITIO
+   Mecanismo de .no-touch .mxd-demo-list__item:hover de Rayo en capa de tema
+   ========================================================================== */
+
+.no-touch .mxd-stats-cards__inner,
+.no-touch .dc-card-glow {
+  transition: box-shadow .35s ease, transform .35s ease;
+}
+
+.no-touch .mxd-stats-cards__inner:hover,
+.no-touch .dc-card-glow:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    -14px 12px 40px rgba(127,216,255,.35),
+     14px 16px 40px rgba(255,179,225,.35),
+     0 0 28px rgba(166,255,230,.25);
+}
+
+/* Extensión automática a todas las clases de tarjeta nativas de Rayo */
+.no-touch .mxd-services-cards-s__inner,
+.no-touch .mxd-services-stack__inner,
+.no-touch .mxd-partners-cards__inner,
+.no-touch .mxd-project-item__preview,
+.no-touch .mxd-project-cards__inner,
+.no-touch .mxd-testimonials-card,
+.no-touch .footer-blocks__card,
+.no-touch .dc-team-placeholder,
+.no-touch .mxd-promo__inner.dc-promo-box {
+  transition: box-shadow .35s ease, transform .35s ease;
+}
+
+.no-touch .mxd-services-cards-s__inner:hover,
+.no-touch .mxd-services-stack__inner:hover,
+.no-touch .mxd-partners-cards__inner:hover,
+.no-touch .mxd-project-item__media:hover .mxd-project-item__preview,
+.no-touch .mxd-project-item__preview:hover,
+.no-touch .mxd-project-cards__inner:hover,
+.no-touch .mxd-testimonials-card:hover,
+.no-touch .footer-blocks__card:hover,
+.no-touch .dc-team-placeholder:hover,
+.no-touch .mxd-promo__inner.dc-promo-box:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    -14px 12px 40px rgba(127,216,255,.35),
+     14px 16px 40px rgba(255,179,225,.35),
+     0 0 28px rgba(166,255,230,.25);
+}
+
+/* En tema claro: opacidad ligeramente menor para mantener equilibrio visual */
+:root[color-scheme=light].no-touch .mxd-stats-cards__inner:hover,
+:root[color-scheme=light].no-touch .dc-card-glow:hover,
+:root[color-scheme=light].no-touch .mxd-services-cards-s__inner:hover,
+:root[color-scheme=light].no-touch .mxd-services-stack__inner:hover,
+:root[color-scheme=light].no-touch .mxd-partners-cards__inner:hover,
+:root[color-scheme=light].no-touch .mxd-project-item__media:hover .mxd-project-item__preview,
+:root[color-scheme=light].no-touch .mxd-project-item__preview:hover,
+:root[color-scheme=light].no-touch .mxd-project-cards__inner:hover,
+:root[color-scheme=light].no-touch .mxd-testimonials-card:hover,
+:root[color-scheme=light].no-touch .footer-blocks__card:hover,
+:root[color-scheme=light].no-touch .dc-team-placeholder:hover,
+:root[color-scheme=light].no-touch .mxd-promo__inner.dc-promo-box:hover,
+:root[color-scheme=light] .no-touch .mxd-stats-cards__inner:hover,
+:root[color-scheme=light] .no-touch .dc-card-glow:hover {
+  box-shadow:
+    -14px 12px 36px rgba(127,216,255,.24),
+     14px 16px 36px rgba(255,179,225,.24),
+     0 0 24px rgba(166,255,230,.18);
+}
+
+/* Respetar prefers-reduced-motion (sin transform) */
+@media (prefers-reduced-motion: reduce) {
+  .no-touch .mxd-stats-cards__inner,
+  .no-touch .dc-card-glow,
+  .no-touch .mxd-services-cards-s__inner,
+  .no-touch .mxd-services-stack__inner,
+  .no-touch .mxd-partners-cards__inner,
+  .no-touch .mxd-project-item__preview,
+  .no-touch .mxd-project-cards__inner,
+  .no-touch .mxd-testimonials-card,
+  .no-touch .footer-blocks__card,
+  .no-touch .dc-team-placeholder,
+  .no-touch .mxd-promo__inner.dc-promo-box {
+    transition: box-shadow .35s ease;
+  }
+
+  .no-touch .mxd-stats-cards__inner:hover,
+  .no-touch .dc-card-glow:hover,
+  .no-touch .mxd-services-cards-s__inner:hover,
+  .no-touch .mxd-services-stack__inner:hover,
+  .no-touch .mxd-partners-cards__inner:hover,
+  .no-touch .mxd-project-item__media:hover .mxd-project-item__preview,
+  .no-touch .mxd-project-item__preview:hover,
+  .no-touch .mxd-project-cards__inner:hover,
+  .no-touch .mxd-testimonials-card:hover,
+  .no-touch .footer-blocks__card:hover,
+  .no-touch .dc-team-placeholder:hover,
+  .no-touch .mxd-promo__inner.dc-promo-box:hover {
+    transform: none;
+  }
+}
