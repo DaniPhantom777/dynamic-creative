@@ -3242,8 +3242,8 @@ window.PORTAFOLIO_MARCAS = [
     "carpeta": "buds",
     "nombre": "Buds",
     "categoria": "Por definir",
-    "totalPiezas": 42,
-    "totalImagenes": 31,
+    "totalPiezas": 41,
+    "totalImagenes": 30,
     "totalVideos": 11,
     "portada": "portadas/buds.webp",
     "imagenes": [
@@ -3366,12 +3366,6 @@ window.PORTAFOLIO_MARCAS = [
         "tipo": "imagen",
         "ext": ".webp",
         "src": "portafolio-local/buds/DSC07974.webp"
-      },
-      {
-        "archivo": "DSC09547.webp",
-        "tipo": "imagen",
-        "ext": ".webp",
-        "src": "portafolio-local/buds/DSC09547.webp"
       },
       {
         "archivo": "DSC09547.webp",
