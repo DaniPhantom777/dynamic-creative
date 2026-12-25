@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://daniphantom777.github.io/dynamic-creative/sitemap.xml
