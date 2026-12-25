@@ -1,5 +1,5 @@
 /**
- * DYNAMIC CREATIVE — DATOS DEL PORTAFOLIO (MODO VISTA PREVIA LOCAL)
+ * DYNAMIC CREATIVE — DATOS DEL PORTAFOLIO
  * Generado automáticamente por actualizar-portafolio.py (solo lectura sobre Trabajos/).
  *
  * Para regenerar este archivo tras agregar carpetas o archivos nuevos:
@@ -9,8 +9,6 @@
 window.MARCAS_PRIMERO = ["Marca Sagrada"];
 
 window.PORTAFOLIO_CONFIG = {
-  modoVistaPreviaLocal: true,
-  avisoTexto: "Vista previa local: no publicar",
   maxPiezasPorMarca: 12,
   marcasPrimero: window.MARCAS_PRIMERO,
   basePath: "portafolio-local"

@@ -1,5 +1,5 @@
 /**
- * DYNAMIC CREATIVE — RENDERIZADOR DEL PORTAFOLIO (MODO VISTA PREVIA LOCAL)
+ * DYNAMIC CREATIVE — RENDERIZADOR DEL PORTAFOLIO
  * - Lee los datos desde portafolio-data.js (sin modificar css/main.css ni js/app.js).
  * - Ordena las marcas poniendo primero MARCAS_PRIMERO (sin distinguir mayúsculas ni tildes)
  *   y luego de mayor a menor cantidad de piezas (imágenes + videos).
@@ -14,8 +14,6 @@
   "use strict";
 
   var config = window.PORTAFOLIO_CONFIG || {
-    modoVistaPreviaLocal: true,
-    avisoTexto: "Vista previa local: no publicar",
     maxPiezasPorMarca: 12,
     marcasPrimero: window.MARCAS_PRIMERO || ["Marca Sagrada"],
     basePath: "portafolio-local"
@@ -439,7 +437,7 @@
     if (titleEl) titleEl.textContent = marcaActual.nombre;
 
     var folderEl = document.getElementById("dc-project-folder");
-    if (folderEl) folderEl.textContent = marcaActual.carpeta;
+    if (folderEl) folderEl.textContent = marcaActual.nombre;
 
     var countEl = document.getElementById("dc-project-count");
     if (countEl) {
@@ -655,7 +653,7 @@
         if (imagenesMarca.length > maxInicial) {
           moreWrapImagenes.innerHTML =
             '<button type="button" class="btn btn-anim btn-default btn-outline slide-right-up" id="dc-btn-more-imagenes">' +
-            '<span class="btn-caption">Ver todas (' +
+            '<span class="btn-caption">Ver todas las imágenes (' +
             imagenesMarca.length +
             ")</span>" +
             '<i class="ph-bold ph-plus"></i>' +
@@ -693,7 +691,7 @@
         if (videosMarca.length > maxInicial) {
           moreWrapVideos.innerHTML =
             '<button type="button" class="btn btn-anim btn-default btn-outline slide-right-up" id="dc-btn-more-videos">' +
-            '<span class="btn-caption">Ver todas (' +
+            '<span class="btn-caption">Ver todos los videos (' +
             videosMarca.length +
             ")</span>" +
             '<i class="ph-bold ph-plus"></i>' +

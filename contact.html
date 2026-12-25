@@ -245,9 +245,8 @@
                         </div>
                         <!-- Reply Messages End -->
 
-                        <!-- Contact Form Start (Compatible con Formspree/Web3Forms en GitHub Pages) -->
-                        <!-- TODO: Si usas Formspree o Web3Forms en GitHub Pages, coloca tu URL en data-endpoint -->
-                        <form class="form contact-form" id="dc-static-contact-form" data-endpoint="">
+                        <!-- Contact Form Start (Envía a data-endpoint si está configurado, o abre WhatsApp directo) -->
+                        <form class="form contact-form" id="dc-static-contact-form" data-endpoint="" data-whatsapp="51988434185">
                           <div class="container-fluid p-0">
                             <div class="row gx-0">
                               <div class="col-12 col-md-6 mxd-grid-item anim-uni-in-up">
@@ -270,7 +269,6 @@
                                   <span class="btn-caption">Enviar mensaje</span>
                                   <i class="ph-bold ph-arrow-up-right"></i>
                                 </button>
-                                <span class="todo-pill">TODO: Conectar endpoint Formspree/Web3Forms o WhatsApp real</span>
                               </div>
                             </div>
                           </div>
@@ -490,24 +488,48 @@
     <script src="js/libs.min.js"></script>
     <script src="js/app.js"></script>
     <script>
-      // Manejador estático para GitHub Pages (Formspree / Web3Forms en data-endpoint)
+      // Manejador del formulario: usa data-endpoint si está configurado, o abre WhatsApp con el mensaje prellenado
       const staticForm = document.getElementById('dc-static-contact-form');
       if (staticForm) {
         staticForm.addEventListener('submit', async function(e) {
           e.preventDefault();
           const endpoint = (staticForm.getAttribute('data-endpoint') || '').trim();
+          const waNumber = (staticForm.getAttribute('data-whatsapp') || '51988434185').replace(/\D/g, '');
           const replyBox = document.querySelector('.form__reply');
           const replyTitle = replyBox ? replyBox.querySelector('.reply__title') : null;
           const replyText = replyBox ? replyBox.querySelector('.reply__text') : null;
           const submitBtn = staticForm.querySelector('button[type="submit"]');
 
           if (!endpoint) {
-            if (replyTitle) replyTitle.textContent = 'Formulario pendiente de conexión';
-            if (replyText) replyText.textContent = 'Aún falta configurar el servicio de envío (Formspree/Web3Forms). Mientras tanto, escríbenos por nuestros canales directos más abajo.';
+            const fd = new FormData(staticForm);
+            const name = (fd.get('Name') || '').toString().trim();
+            const company = (fd.get('Company') || '').toString().trim();
+            const email = (fd.get('E-mail') || '').toString().trim();
+            const phone = (fd.get('Phone') || '').toString().trim();
+            const message = (fd.get('Message') || '').toString().trim();
+
+            const lines = [
+              'Hola Dynamic Creative, vengo de la web y quiero información sobre sus servicios:',
+              '',
+              name ? '• Nombre: ' + name : null,
+              company ? '• Marca / Empresa: ' + company : null,
+              email ? '• Correo: ' + email : null,
+              phone ? '• Teléfono / WhatsApp: ' + phone : null,
+              message ? '• Mensaje: ' + message : null
+            ].filter(Boolean).join('\n');
+
+            const waUrl = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(lines);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+            if (replyTitle) replyTitle.textContent = '¡Abriendo WhatsApp!';
+            if (replyText) {
+              replyText.innerHTML = 'Preparamos tu mensaje para enviarlo por WhatsApp. Si no se abrió automáticamente, <a href="' + waUrl + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600;">haz clic aquí para abrirlo</a>.';
+            }
             if (replyBox) {
               replyBox.classList.add('is-visible');
-              setTimeout(() => replyBox.classList.remove('is-visible'), 6000);
+              setTimeout(() => replyBox.classList.remove('is-visible'), 10000);
             }
+            staticForm.reset();
             return;
           }
 
