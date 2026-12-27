@@ -1744,3 +1744,217 @@ a[href^="mailto:"],
   }
 }
 /* ===== FIN AJUSTES ===== */
+
+/* ==========================================================================
+   SECCIÓN PAQUETES (services.html) — dos grupos: Branding y Servicios mensuales
+   Se apoya en los componentes que ya existen: services-dark, container-dc,
+   section-header-dc, pearl-bento y pearl-card. Solo agrega el título de cada
+   grupo, la lista de lo que incluye y el pie con el botón de WhatsApp.
+   ========================================================================== */
+.dc-paquetes {
+  border-top: 1px solid var(--border-dark);
+}
+
+.dc-editorial-bar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  padding-top: 0.85rem;
+  margin-bottom: 2.5rem;
+  border-top: 1px solid var(--border-dark);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+}
+
+/* Título de cada grupo de paquetes */
+.dc-pkg-group + .dc-pkg-group {
+  margin-top: 5rem;
+}
+
+.dc-pkg-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  padding-bottom: 1.2rem;
+  margin-bottom: 2.4rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.dc-pkg-group__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 2.6vw, 2.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--text-on-dark);
+}
+
+.dc-pkg-group__desc {
+  font-size: 1.3rem;
+  color: var(--text-muted-on-dark);
+  max-width: 46ch;
+}
+
+/* Las tarjetas de un grupo comparten altura y el pie con el botón queda
+   siempre abajo: el espacio libre se junta arriba del botón */
+.dc-pkg-group .pearl-bento {
+  align-items: stretch;
+}
+
+
+/* El grupo de dos tarjetas usa media fila cada una */
+.dc-pkg-grid--dos .pearl-card {
+  grid-column: span 6;
+}
+
+/* Tarjeta de paquete: pearl-card sobre fondo oscuro */
+.pearl-card.dc-pkg-card {
+  background: rgba(19, 16, 36, 0.55);
+  border-color: var(--border-dark);
+}
+
+.pearl-card.dc-pkg-card:hover {
+  border-color: var(--accent-teal);
+  box-shadow: 0 22px 50px -24px rgba(56, 232, 216, 0.45);
+}
+
+.pearl-card.dc-pkg-card .pearl-card__top {
+  border-bottom-color: var(--border-dark);
+}
+
+.pearl-card.dc-pkg-card .pearl-card__num {
+  color: var(--accent-teal);
+}
+
+.pearl-card.dc-pkg-card .pearl-card__tag {
+  color: var(--accent-lilac);
+}
+
+.pearl-card.dc-pkg-card .pearl-card__title {
+  color: var(--text-on-dark);
+}
+
+.pearl-card.dc-pkg-card--destacado {
+  background:
+    linear-gradient(160deg, rgba(56, 232, 216, 0.12), rgba(200, 130, 255, 0.14)),
+    rgba(19, 16, 36, 0.75);
+  border-color: rgba(56, 232, 216, 0.45);
+}
+
+.dc-pkg__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1 1 auto;
+  padding-bottom: 1.8rem;
+}
+
+.dc-pkg__for {
+  font-size: 1.5rem;
+  line-height: 1.35;
+  color: var(--text-on-dark);
+}
+
+.dc-pkg__list {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.dc-pkg__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: var(--text-muted-on-dark);
+}
+
+.dc-pkg__list i {
+  flex: 0 0 auto;
+  font-size: 1.3rem;
+  line-height: 1.6;
+  color: var(--accent-teal);
+}
+
+.dc-pkg__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-dark);
+}
+
+.dc-pkg__foot .btn {
+  align-self: flex-start;
+  max-width: 100%;
+  font-size: 1.8rem;
+  /* .btn-outline usa var(--t-bright), casi negro en modo claro */
+  color: var(--text-on-dark);
+  border-color: rgba(245, 243, 255, 0.28);
+}
+
+.dc-pkg__foot .btn-caption {
+  white-space: nowrap;
+}
+
+.dc-pkg-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  margin-top: 3.5rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border-dark);
+}
+
+.dc-pkg-notes__text {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--text-muted-on-dark);
+  max-width: 92ch;
+}
+
+.dc-pkg-notes__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+  border-bottom: 1px solid rgba(56, 232, 216, 0.45);
+  padding-bottom: 0.2rem;
+}
+
+.dc-pkg-notes__link:hover {
+  color: var(--text-on-dark);
+  border-bottom-color: var(--text-on-dark);
+}
+
+/* Esta sección es oscura siempre: el degradado holográfico debe seguir
+   siendo holográfico también cuando el sitio está en modo claro. */
+:root[color-scheme=light] .dc-paquetes .holo-text {
+  background-image: url('../img/holo-foil.jpg'), var(--holo-gradient);
+}
+
+@media (max-width: 767px) {
+  .dc-pkg-group + .dc-pkg-group { margin-top: 4rem; }
+  .dc-pkg-group__title { font-size: 2.2rem; }
+  .dc-pkg-group__desc { font-size: 1.25rem; }
+  .dc-pkg-grid--dos .pearl-card { grid-column: span 12; }
+  .dc-pkg__for { font-size: 1.4rem; }
+  .dc-pkg__list li { font-size: 1.3rem; }
+  .dc-pkg__foot .btn { align-self: stretch; }
+}
