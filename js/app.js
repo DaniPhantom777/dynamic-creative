@@ -677,7 +677,7 @@ const stickySpace  = document.querySelector('.stack-offset');
 const animation = gsap.timeline();
 let cardHeight;
 
-if(document.querySelector(".stack-item")) {
+if (document.querySelector(".stack-item") && window.innerWidth > 991) {
   function initCards(){
     animation.clear();
     cardHeight = cards[0].offsetHeight;

@@ -1651,3 +1651,96 @@ body {
     transform: none;
   }
 }
+
+/* ===== AJUSTES MÓVIL + MODO CLARO ===== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+a[href^="mailto:"],
+.footer-socials__link,
+.mxd-point-subtitle a,
+.mxd-links-lines__title,
+.btn-line-headline .btn-caption {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 767px) {
+  .btn-line-headline .btn-caption { font-size: 2rem; }
+  .btn-line-headline i { font-size: 2rem; }
+}
+
+@media (max-width: 991px) {
+  .anim-uni-in-up,
+  .anim-uni-scale-in,
+  .anim-uni-scale-in-left,
+  .anim-uni-scale-in-right,
+  .anim-top-to-bottom,
+  .animate-card-2,
+  .animate-card-3,
+  .animate-card-4,
+  .animate-card-5,
+  .mxd-testimonials-slider__inner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+:root[color-scheme=light] {
+  --t-muted-extra: #5f5b6b;
+}
+
+:root[color-scheme=light] .holo-text {
+  background-image: linear-gradient(125deg, #1e40af 0%, #5b21b6 45%, #9d174d 75%, #0f766e 100%);
+}
+
+:root[color-scheme=light] .hero-01-title__item:not(.title-item-transparent):not(.title-item-image) {
+  background-image: linear-gradient(115deg, #1e40af, #5b21b6, #9d174d, #0f766e, #92400e, #1e40af);
+}
+
+@media (max-width: 991px) {
+  .services-stack {
+    height: auto !important;
+    min-height: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .stack-item {
+    position: static !important;
+    height: auto !important;
+    transform: none !important;
+    padding-bottom: 0;
+  }
+  .stack-item .mxd-services-stack__inner {
+    height: auto;
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 767px) {
+  #color-switcher { display: none !important; }
+  .mxd-header__controls { gap: .6rem; }
+  .mxd-header__controls .btn-ellen {
+    font-size: 1.3rem;
+    padding: 0 .9rem;
+    gap: .4rem;
+    height: 4rem;
+    line-height: 4rem;
+  }
+  .mxd-header__controls .btn-ellen i { font-size: 1.4rem; }
+}
+
+@media (max-width: 991px) {
+  .mxd-testimonials-slider .swiper-button-prev,
+  .mxd-testimonials-slider .swiper-button-next {
+    top: auto;
+    bottom: 0;
+    margin-top: 0;
+  }
+}
+/* ===== FIN AJUSTES ===== */
